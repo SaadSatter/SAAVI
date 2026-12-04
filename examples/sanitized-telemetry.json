@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "studio.telemetry.v1",
+  "repositories": [
+    {
+      "id": "demo-meridian",
+      "alias": "meridian-api"
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-1042",
+      "repoId": "demo-meridian",
+      "source": "demo",
+      "status": "complete",
+      "provider": "studio-demo",
+      "model": "illustrative-review-v1",
+      "effort": "medium",
+      "configVersion": "1",
+      "condition": "dual",
+      "startedAt": "2026-12-02T14:15:00.000Z",
+      "pr": 164,
+      "budget": {
+        "calls": 8,
+        "tokens": 250000,
+        "durationMs": 600000,
+        "attempts": 2,
+        "outputPerCall": 25000,
+        "timeoutMs": 120000
+      },
+      "calls": [
+        {
+          "index": 1,
+          "agent": "correctness",
+          "provider": "studio-demo",
+          "model": "illustrative-review-v1",
+          "effort": "medium",
+          "promptVersion": "correctness-v1",
+          "latencyMs": 32000,
+          "outcome": "ok",
+          "usage": {
+            "input": 7917,
+            "output": 1199,
+            "total": 9116,
+            "cachedInput": 0,
+            "reasoning": 399
+          }
+        },
+        {
+          "index": 2,
+          "agent": "security",
+          "provider": "studio-demo",
+          "model": "illustrative-review-v1",
+          "effort": "medium",
+          "promptVersion": "security-v1",
+          "latencyMs": 14500,
+          "outcome": "ok",
+          "usage": {
+            "input": 11296,
+            "output": 1468,
+            "total": 12764,
+            "cachedInput": 2259,
+            "reasoning": 489
+          }
+        },
+        {
+          "index": 3,
+          "agent": "repair",
+          "provider": "studio-demo",
+          "model": "illustrative-review-v1",
+          "effort": "medium",
+          "promptVersion": "repair-v1",
+          "latencyMs": 27000,
+          "outcome": "ok",
+          "usage": {
+            "input": 14675,
+            "output": 1737,
+            "total": 16412,
+            "cachedInput": 2935,
+            "reasoning": 579
+          }
+        },
+        {
+          "index": 4,
+          "agent": "repair",
+          "provider": "studio-demo",
+          "model": "illustrative-review-v1",
+          "effort": "medium",
+          "promptVersion": "repair-v1",
+          "latencyMs": 27000,
+          "outcome": "ok",
+          "usage": {
+            "input": 18054,
+            "output": 2006,
+            "total": 20060,
+            "cachedInput": 3610,
+            "reasoning": 668
+          }
+        },
+        {
+          "index": 5,
+          "agent": "verify_correctness",
+          "provider": "studio-demo",
+          "model": "illustrative-review-v1",
+          "effort": "medium",
+          "promptVersion": "correctness-v1+verify-v1",
+          "latencyMs": 15000,
+          "outcome": "ok",
+          "usage": {
+            "input": 21433,
+            "output": 2275,
+            "total": 23708,
+            "cachedInput": 4286,
+            "reasoning": 758
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "F-1",
+          "severity": "high",
+          "category": "correctness",
+          "reviewers": [
+            "correctness"
+          ],
+          "status": "fixed",
+          "confidence": 0.92,
+          "band": "high"
+        },
+        {
+          "id": "F-2",
+          "severity": "medium",
+          "category": "security",
+          "reviewers": [
+            "security"
+          ],
+          "status": "suggested",
+          "confidence": 0.57,
+          "band": "medium"
+        }
+      ],
+      "repairs": [
+        {
+          "id": "P-1",
+          "attempt": 1,
+          "findingIds": [
+            "F-1"
+          ],
+          "outcome": "rejected",
+          "reason": "test_failed",
+          "testOutcome": "failed",
+          "rollback": "reported"
+        },
+        {
+          "id": "P-2",
+          "attempt": 2,
+          "findingIds": [
+            "F-1"
+          ],
+          "outcome": "validated",
+          "testOutcome": "passed"
+        }
+      ],
+      "tests": [
+        {
+          "outcome": "passed",
+          "collected": 49,
+          "exitCode": 0,
+          "durationMs": 9120
+        },
+        {
+          "outcome": "failed",
+          "collected": 49,
+          "exitCode": 1,
+          "durationMs": 11900
+        },
+        {
+          "outcome": "passed",
+          "collected": 49,
+          "exitCode": 0,
+          "durationMs": 11900
+        }
+      ],
+      "verifications": [
+        {
+          "findingId": "F-1",
+          "patchId": "P-2",
+          "reviewer": "correctness",
+          "supported": true
+        }
+      ],
+      "events": [
+        {
+          "timestamp": "2026-12-02T14:15:00.000Z",
+          "action": "run_start",
+          "outcome": "ok"
+        },
+        {
+          "timestamp": "2026-12-02T14:15:04.000Z",
+          "action": "load",
+          "outcome": "ok"
+        },
+        {
+          "timestamp": "2026-12-02T14:15:15.120Z",
+          "action": "baseline",
+          "outcome": "passed"
+        },
+        {
+          "timestamp": "2026-12-02T14:15:50.000Z",
+          "action": "model_call",
+          "outcome": "ok",
+          "agent": "correctness"
+        },
+        {
+          "timestamp": "2026-12-02T14:15:51.000Z",
+          "action": "review_correctness",
+          "outcome": "ok",
+          "agent": "correctness"
+        },
+        {
+          "timestamp": "2026-12-02T14:16:06.000Z",
+          "action": "model_call",
+          "outcome": "ok",
+          "agent": "security"
+        },
+        {
+          "timestamp": "2026-12-02T14:16:07.000Z",
+          "action": "review_security",
+          "outcome": "ok",
+          "agent": "security"
+        },
+        {
+          "timestamp": "2026-12-02T14:16:08.000Z",
+          "action": "consolidation",
+          "outcome": "ok"
+        },
+        {
+          "timestamp": "2026-12-02T14:16:09.000Z",
+          "action": "calibration",
+          "outcome": "ok"
+        },
+        {
+          "timestamp": "2026-12-02T14:16:10.000Z",
+          "action": "eligibility",
+          "outcome": "eligible",
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:16:38.000Z",
+          "action": "model_call",
+          "outcome": "ok",
+          "agent": "repair"
+        },
+        {
+          "timestamp": "2026-12-02T14:16:39.000Z",
+          "action": "propose",
+          "outcome": "ok",
+          "attempt": 1,
+          "patchIds": [
+            "P-1"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:16:40.000Z",
+          "action": "apply",
+          "outcome": "ok",
+          "attempt": 1,
+          "patchIds": [
+            "P-1"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:16:52.000Z",
+          "action": "after_test",
+          "outcome": "failed",
+          "attempt": 1,
+          "patchIds": [
+            "P-1"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:16:53.000Z",
+          "action": "discard",
+          "outcome": "ok",
+          "attempt": 1,
+          "patchIds": [
+            "P-1"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:16:54.000Z",
+          "action": "repair_feedback",
+          "outcome": "ok",
+          "attempt": 1,
+          "patchIds": [
+            "P-1"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:17:21.000Z",
+          "action": "model_call",
+          "outcome": "ok",
+          "agent": "repair"
+        },
+        {
+          "timestamp": "2026-12-02T14:17:22.000Z",
+          "action": "propose",
+          "outcome": "ok",
+          "attempt": 2,
+          "patchIds": [
+            "P-2"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:17:23.000Z",
+          "action": "apply",
+          "outcome": "ok",
+          "attempt": 2,
+          "patchIds": [
+            "P-2"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:17:35.000Z",
+          "action": "after_test",
+          "outcome": "passed",
+          "attempt": 2,
+          "patchIds": [
+            "P-2"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:17:51.000Z",
+          "action": "model_call",
+          "outcome": "ok",
+          "agent": "verify_correctness"
+        },
+        {
+          "timestamp": "2026-12-02T14:17:52.000Z",
+          "action": "verify",
+          "outcome": "supported",
+          "attempt": 2,
+          "patchIds": [
+            "P-2"
+          ],
+          "findingIds": [
+            "F-1"
+          ],
+          "agent": "verify_correctness"
+        },
+        {
+          "timestamp": "2026-12-02T14:17:53.000Z",
+          "action": "retain",
+          "outcome": "ok",
+          "attempt": 2,
+          "patchIds": [
+            "P-2"
+          ],
+          "findingIds": [
+            "F-1"
+          ]
+        },
+        {
+          "timestamp": "2026-12-02T14:17:57.000Z",
+          "action": "publish",
+          "outcome": "pushed"
+        },
+        {
+          "timestamp": "2026-12-02T14:17:58.000Z",
+          "action": "run",
+          "outcome": "complete"
+        }
+      ],
+      "publication": {
+        "outcome": "pushed",
+        "commitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"
+      },
+      "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+      "finishedAt": "2026-12-02T14:17:58.000Z",
+      "durationMs": 178000,
+      "callCount": 5
+    }
+  ],
+  "benchmarks": []
+}

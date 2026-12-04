@@ -1,0 +1,50 @@
+# Example only. Copy into a workflow in an approved private repository.
+# The producer of saavi-core-report is project-specific and must run independently.
+name: Sanitize an existing SAAVI report
+on:
+  workflow_dispatch:
+    inputs:
+      producer_run_id:
+        description: Workflow run ID containing the saavi-core-report artifact
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  sanitize:
+    runs-on: ubuntu-latest
+    steps:
+      # This checkout must contain the trusted SAAVI Studio source.
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.producer_run_id }}
+          name: saavi-core-report
+          path: ${{ runner.temp }}/saavi-private
+      - name: Produce the allowlisted export
+        env:
+          REPORT_FOLDER: ${{ runner.temp }}/saavi-private
+          EXPORT_FOLDER: ${{ runner.temp }}/saavi-export
+        run: |
+          mkdir -p "$EXPORT_FOLDER"
+          if [ -f "$REPORT_FOLDER/events.jsonl" ]; then
+            pnpm --silent run export "$REPORT_FOLDER/report.json" --audit "$REPORT_FOLDER/events.jsonl" \
+              --repo approved-service --alias "Approved service" > "$EXPORT_FOLDER/studio.json"
+          else
+            pnpm --silent run export "$REPORT_FOLDER/report.json" \
+              --repo approved-service --alias "Approved service" > "$EXPORT_FOLDER/studio.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saavi-studio-telemetry
+          path: ${{ runner.temp }}/saavi-export/studio.json
+          if-no-files-found: error
+          retention-days: 7
