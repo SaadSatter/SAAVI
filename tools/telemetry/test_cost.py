@@ -12,3 +12,7 @@ def test_input_only():
         1000, 0, 2.0, 10.0
     ) == pytest.approx(0.002)
 
+
+def test_output_only():
+    assert estimate_cost(0, 1000, 2.0, 10.0) == pytest.approx(0.01)
+

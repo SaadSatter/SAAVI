@@ -5,6 +5,5 @@ def estimate_cost(
     output_rate: float,
 ) -> float:
     return (
-        input_tokens * input_rate
-        + output_tokens * output_rate
+        input_tokens * input_rate + output_tokens * output_rate
     ) / 1_000_000
