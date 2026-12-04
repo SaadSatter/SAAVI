@@ -15,7 +15,7 @@ export default function Home() {
               <Link className="button button-primary" href="/dashboard"><Activity size={17} />Open Studio</Link>
               <Link className="button button-secondary" href="/architecture"><Network size={17} />Explore architecture</Link>
             </div>
-            <div className="hero-provenance"><CheckCircle2 size={16} /><span>Offline controller and reviewer contracts implemented</span></div>
+            <div className="hero-provenance"><CheckCircle2 size={16} /><span>Live end-to-end review, repair and publication demonstrated on one PR</span></div>
           </div>
           <LandingCircuit />
         </div>

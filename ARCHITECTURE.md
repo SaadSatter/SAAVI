@@ -2,19 +2,19 @@
 
 ## SAAVI Core behavior
 
-Studio was built against the locally checked-out Core main revision `7df75cd` dated November 30, 2026. The design reflects the offline implementation and the adapter interfaces. Core code and artifacts stay outside the Studio repository.
+Studio was first built against Core revision `7df75cd` (November 30, 2026). The table below reflects Core `c0a73d2` and the live smoke run `studio-publish-001` (one seeded defect, one PR, one model; not a benchmark). Core code and artifacts stay outside the Studio repository.
 
 | Boundary | Behavior at the inspected revision |
 |---|---|
-| Snapshot | The controller consumes a repository port. The production PR snapshot factory remains a stub. |
+| Snapshot | The controller consumes a repository port. The GitHub adapter pins head and merge base into a temporary checkout and builds a bounded Python review context. Live validated. |
 | Baseline tests | The controller requires a passing result with collected tests before retaining repairs. Specialist review may continue after a baseline failure, with repair and publication blocked. |
 | Review | Correctness and security run in sequence with independent context and separate shares of one aggregate budget. The generalist is an alternate evaluation condition. |
 | Consolidation and calibration | Complete-linkage consolidation merges grounded duplicate claims. The optional model evidence check defaults off. Frozen calibration and supported evidence determine eligibility. |
 | Repair | At most two proposals. Patch application and discard use the repository port. The controller can retry with bounded feedback from a rejected proposal or check. |
 | Validation | After-change tests and originating reviewer verification gate retention. Rejected edits are discarded. A final check is required when the retained state differs from the last tested state. |
-| Publication | The controller guards writes and delegates publication through a port. The live publisher and sandbox are stubs. |
+| Publication | The controller guards writes and delegates to the GitHub publisher, which pushes a fast-forward commit after re-validating the retained tree and remote head. Tests run in a network-disabled Docker sandbox. Live validated (`studio-publish-001`, original fixed-format message). Since `c0a73d2` the commit message is deterministic and descriptive with SAAVI-Finding/Reviewer/Patch trailers; offline validated only. |
 | Audit | Reports contain summary, status and provenance sections. The embedded events and companion JSONL carry timestamped decisions and per-call accounting. |
-| Evaluation | Fresh clients and budgets are implemented offline. The dataset manifest, runner, and calibration producer are stubs. The evaluation-method decisions and pending interfaces are described in the Core handoff. |
+| Evaluation | Fresh clients and budgets are implemented offline. Core includes a dataset manifest, repeated-trial runner and a calibration freezer; the current calibration is preliminary (five development cases) and the generalist comparison has not been completed. The evaluation-method decisions and pending interfaces are described in the Core handoff. |
 
 ## Studio layers
 

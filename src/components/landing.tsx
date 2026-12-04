@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState, type KeyboardEvent } from "react";
 
 const circuit = [
-  { id: "pr", title: "Pull request", type: "Input", icon: GitPullRequest, tone: "slate", detail: "The repository port supplies the controller with a pinned snapshot. The live GitHub adapter is planned." },
+  { id: "pr", title: "Pull request", type: "Input", icon: GitPullRequest, tone: "slate", detail: "The repository port supplies the controller with a pinned snapshot. The live GitHub adapter loads it from an open pull request." },
   { id: "controller", title: "Controller", type: "Orchestration", icon: Cpu, tone: "violet", detail: "The controller owns deadlines, state transitions, repair limits, and publication gates." },
   { id: "correctness", title: "Correctness", type: "Specialist", icon: Braces, tone: "cyan", detail: "The correctness reviewer independently checks behavior and produces structured, located findings." },
   { id: "security", title: "Security", type: "Specialist", icon: LockKeyhole, tone: "violet", detail: "The security reviewer independently checks trust boundaries using the same bounded review context." },
@@ -74,7 +74,7 @@ const phases = [
   {
     title: "Validation", icon: ShieldCheck, heading: "Verified changes need a publication gate.",
     description: "A retained patch requires passing after-change tests and support from the originating reviewers. The controller checks write policy before invoking the publication port.",
-    checks: ["Baseline and final checks must collect tests", "Publication can be blocked or fail", "The live GitHub publisher is planned"],
+    checks: ["Baseline and final checks must collect tests", "Publication can be blocked or fail", "Verified changes are pushed to the PR head"],
   },
 ];
 

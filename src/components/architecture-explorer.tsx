@@ -53,7 +53,7 @@ const walkthrough: {node: ComponentId; text: string}[] = [
   {node:"repair", text:"The second proposal uses bounded feedback from the rejected attempt."},
   {node:"sandbox", text:"Tests pass on the second patch."},
   {node:"verify", text:"The originating reviewer supports the repair, and the controller retains the patch."},
-  {node:"publication", text:"The planned publication adapter receives validation evidence if the publication gates pass."},
+  {node:"publication", text:"The publication adapter receives validation evidence if the publication gates pass."},
   {node:"reporting", text:"The final report records the audit trail, including the rejected attempt."},
 ];
 
@@ -67,7 +67,7 @@ function FlowNode({ data }: NodeProps<ComponentNode>) {
     </Fragment>)}
     <button className="ex-flow-button nodrag nopan" type="button" aria-label={item.name} aria-pressed={data.current}>
       <span className="ex-flow-icon"><Icon size={16} aria-hidden /></span>
-      <span><strong>{item.short}</strong><span className="ex-flow-node-hint">{item.implementation === "Planned adapter" ? "Planned" : kinds[item.kind]}</span></span>
+      <span><strong>{item.short}</strong><span className="ex-flow-node-hint">{kinds[item.kind]}</span></span>
     </button>
   </div>;
 }
@@ -206,7 +206,7 @@ export function ArchitectureExplorer() {
 
     <section className="panel ex-eval-callout">
       <div className="ex-inspector-icon ex-kind-model"><GitCompareArrows size={20} aria-hidden /></div>
-      <div><p className="eyebrow">Separate evaluation condition</p><h2>Generalist baseline</h2><p>One generalist review call provides a comparison for the dual-specialist condition. The benchmark runner remains planned.</p></div>
+      <div><p className="eyebrow">Separate evaluation condition</p><h2>Generalist baseline</h2><p>One generalist review call provides a comparison for the dual-specialist condition. The Core repeated-trial evaluation runner executes it with a fresh budget per trial.</p></div>
       <Link className="button button-secondary" href="/evaluation">Evaluation Lab</Link>
       <button className="button button-quiet" type="button" onClick={() => inspect("generalist")}>Inspect generalist <ArrowDownRight size={14} aria-hidden /></button>
     </section>

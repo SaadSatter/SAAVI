@@ -22,7 +22,7 @@ export default function Documentation() {
       <div className="doc-sections">
         <section className="panel" id="core">
           <h2>SAAVI Core</h2>
-          <p>SAAVI coordinates correctness and security reviewers, consolidates findings, and uses calibrated confidence and test evidence to gate repairs. The latest local checkout implements the controller against offline ports and fake services.</p>
+          <p>SAAVI coordinates correctness and security reviewers, consolidates findings, and uses calibrated confidence and test evidence to gate repairs. Core includes live GitHub, Docker sandbox and publication adapters; one controlled smoke run has reviewed, repaired, tested and published a fix end to end. This is not a benchmark result.</p>
           <CopyCode code={"# From the Core SAAVI directory\nPYTHONPATH=src python3 -m reviewer.cli --demo --output work/demo\nPYTHONPATH=src python3 -m reviewer.cli --check --config config.example.json"}/>
           <p>The demo emits a synthetic blocked report. The readiness check reports unmet dependencies and exits 7 when setup is incomplete. Explore the implemented boundaries in the <Link href="/architecture">architecture graph</Link>.</p>
         </section>
