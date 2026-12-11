@@ -14,7 +14,7 @@ import { countLabel, dollars, durationLabel, EmptyExplorer, ExplorerHeader, Stat
 
 const actionLabels: Record<ActionId,string> = {
   run_start:"Run started", load:"Repository snapshot", baseline:"Baseline validation", model_call:"Model call",
-  review_correctness:"Correctness review", review_security:"Security review", review_generalist:"Generalist review",
+  review_correctness:"Correctness review", review_security:"Security review", review_generalist:"Combined generalist review", review_style:"Style review", injection_guard:"Prompt-injection guard",
   finding_rejected:"Finding rejected", consolidation:"Findings consolidation", calibration:"Confidence calibration",
   eligibility:"Repair eligibility", repair_feedback:"Retry feedback", propose:"Patch proposal", apply:"Patch application",
   after_test:"After-change test", verify:"Reviewer verification", discard:"Rollback", retain:"Patch retained",
@@ -270,7 +270,7 @@ function RunFacts({run}: {run:Run}) {
     <section className="panel ex-detail-panel">
       <h2><Workflow size={18} aria-hidden /> Execution configuration</h2>
       <dl className="ex-inspector-list">
-        <div><dt>Review condition</dt><dd>{run.condition === "dual" ? "Dual-specialist" : run.condition === "generalist" ? "Single generalist" : "Unknown"}</dd></div>
+        <div><dt>Review condition</dt><dd>{run.condition === "dual" ? "Dual-specialist" : run.condition === "generalist" ? "Single generalist" : run.condition === "combined_generalist" ? "Combined generalist (final)" : "Unknown"}</dd></div>
         <div><dt>Provider and model</dt><dd>{[run.provider,run.model].filter(Boolean).join(" / ") || "Unknown"}</dd></div>
         <div><dt>Reasoning effort</dt><dd>{run.effort ?? "Unknown"}</dd></div>
         <div><dt>Configuration version</dt><dd>{run.configVersion ?? "Unknown"}</dd></div>

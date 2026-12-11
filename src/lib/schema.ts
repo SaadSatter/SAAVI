@@ -8,7 +8,7 @@ const count = amount.int().max(Number.MAX_SAFE_INTEGER);
 const fraction = z.number().min(0).max(1);
 const sha = z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i);
 export const agentIds = ["generalist","correctness","security","assessor","repair","verify","verify_correctness","verify_security","verify_generalist"] as const;
-export const actionIds = ["run_start","load","baseline","model_call","review_correctness","review_security","review_generalist","finding_rejected","consolidation","calibration","eligibility","repair_feedback","propose","apply","after_test","verify","discard","retain","final_test","publish","deadline","run"] as const;
+export const actionIds = ["run_start","load","baseline","model_call","review_correctness","review_security","review_generalist","review_style","injection_guard","finding_rejected","consolidation","calibration","eligibility","repair_feedback","propose","apply","after_test","verify","discard","retain","final_test","publish","deadline","run"] as const;
 export const outcomes = ["ok","failed","error","passed","missing","timeout","unavailable","eligible","ineligible","rejected","supported","unsupported","blocked","partial","complete","exceeded","pushed","head_changed","push_failed","no_changes","budget_exhausted","provider_error","malformed","malformed_response","unknown"] as const;
 export const Source = z.enum(["demo","offline","production","benchmark"]);
 const Repository = z.strictObject({id, alias});
@@ -34,7 +34,7 @@ const Repair = z.strictObject({id, attempt:count.optional(), outcome:z.enum(["va
 const Run = z.strictObject({
   id, repoId:id, source: Source.exclude(["benchmark"]), status:z.enum(["complete","partial","failed","blocked"]),
   startedAt:stamp.optional(), finishedAt:stamp.optional(), durationMs:amount.optional(), pr:count.positive().optional(), headSha:sha.optional(),
-  ...Model, configVersion:id.optional(), condition:z.enum(["generalist","dual"]).optional(),
+  ...Model, configVersion:id.optional(), condition:z.enum(["generalist","dual","combined_generalist"]).optional(),
   budget:z.strictObject({calls:count.optional(), tokens:count.optional(), durationMs:amount.optional(), attempts:count.optional(), outputPerCall:count.optional(), timeoutMs:amount.optional()}).optional(),
   callCount:count.optional(), totalTokens:count.optional(), tokenBasis:z.enum(["provider","ledger"]).optional(), calls:z.array(ModelCall).max(1000), findings:z.array(Finding).max(1000).optional(),
   repairs:z.array(Repair).max(1000), tests:z.array(Test).max(1000), verifications:z.array(Verification).max(1000), events:z.array(AuditEvent).max(5000),

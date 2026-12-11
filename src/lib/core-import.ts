@@ -19,7 +19,7 @@ const rawEnvelope = z.object({
   patches:z.array(z.object({id:str,finding_ids:z.array(str).max(200)})).max(1000),
   tests:z.array(z.object({outcome:z.enum(["passed","failed","missing","timeout","error"]),collected:int,duration_seconds:num,exit_code:z.number().int().nullable()})).max(1000),
   publication:z.object({outcome:z.enum(["pushed","head_changed","push_failed","no_changes","blocked"]),commit_sha:str.nullable()}).nullable(),
-  metadata:z.object({model_id:str.optional(),provider:str.optional(),reasoning_effort:str.optional(),reviewer_mode:z.enum(["generalist","dual"]).optional()}).optional(),
+  metadata:z.object({model_id:str.optional(),provider:str.optional(),reasoning_effort:str.optional(),reviewer_mode:z.enum(["generalist","dual","combined_generalist"]).optional()}).optional(),
 });
 const rawEvent = z.object({
   timestamp:stamp, action:z.enum(actionIds), outcome:str, reason:z.string().max(2048).optional(),

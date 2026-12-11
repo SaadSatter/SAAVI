@@ -2,7 +2,7 @@
 
 import {
   Activity, ChevronDown, FileText, FlaskConical, FolderGit2, GitBranch, House,
-  Layers3, Menu, Network, Upload, X,
+  Layers3, Menu, Network, ScrollText, Sparkles, Upload, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,8 +15,10 @@ const surfaces = [
   { label: "Repositories", href: "/repositories", icon: FolderGit2 },
   { label: "Runs", href: "/runs", icon: GitBranch },
   { label: "Agents", href: "/agents", icon: Layers3 },
+  { label: "Final Architecture", href: "/final-architecture", icon: Sparkles },
   { label: "Architecture", href: "/architecture", icon: Network },
   { label: "Evaluation Lab", href: "/evaluation", icon: FlaskConical },
+  { label: "Reports", href: "/reports", icon: ScrollText },
   { label: "Documentation", href: "/docs", icon: FileText },
 ];
 
@@ -90,8 +92,10 @@ function LandingShell({ children }: { children: ReactNode }) {
         <div className="marketing-container marketing-bar">
           <Brand />
           <nav aria-label="Product" className="marketing-nav">
+            <Link href="/final-architecture">Final architecture</Link>
             <Link href="/architecture">Architecture</Link>
             <Link href="/evaluation">Evaluation</Link>
+            <Link href="/reports">Reports</Link>
             <Link href="/docs">Docs</Link>
           </nav>
           <Link className="button button-secondary" href="/dashboard"><Activity size={15} />Open Studio</Link>
