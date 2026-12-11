@@ -11,3 +11,6 @@ class TestCalculator(unittest.TestCase):
 
     def test_negative_and_zero(self):
         self.assertEqual(add(-5, 0), -5)
+
+    def test_adds_two_nonzero_values(self):
+        self.assertEqual(add(5, 2), 7)
