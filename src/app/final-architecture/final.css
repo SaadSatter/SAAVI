@@ -1,22 +1,14 @@
-.final-metrics {margin-bottom:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.final-results {margin-top:24px;display:grid;gap:16px}
+.final-results-head {display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.final-results-head h2 {font-size:1.35rem;font-weight:650;margin:4px 0 0}
+.final-metrics {display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.final-metrics{grid-template-columns:1fr 1fr}}
 .final-metric {padding:16px 18px;display:grid;gap:4px}
 .final-metric strong {font-size:1.6rem;font-weight:660;letter-spacing:-.03em;color:var(--text)}
 .final-metric span {color:var(--muted);font-size:.84rem}
-.final-flow {display:grid;gap:0;margin-bottom:22px}
-.final-step-wrap {display:grid;justify-items:center}
-.final-step {width:100%;display:flex;gap:16px;padding:18px 20px;align-items:flex-start}
-.final-step.is-agent {border-color:color-mix(in srgb,var(--violet) 55%,var(--border));background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 9%,var(--panel)),var(--panel))}
-.final-step-icon {flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--panel-raised);border:1px solid var(--border);color:var(--cyan)}
-.final-step.is-agent .final-step-icon {color:var(--violet)}
-.final-step-agent {font:600 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
-.final-step.is-agent .final-step-agent {color:var(--violet)}
-.final-step h2 {font-size:1.08rem;font-weight:640;margin:3px 0 6px}
-.final-step p {color:var(--muted);line-height:1.6;margin:0}
-.final-arrow {color:var(--quiet);margin:6px 0}
 .final-two {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 .final-card {padding:20px 22px}
-.final-card h2 {font-size:1.15rem;font-weight:640;margin:0 0 8px}
+.final-card h3 {font-size:1.15rem;font-weight:640;margin:0 0 8px}
 .final-card > p {color:var(--muted);line-height:1.6;margin:0 0 14px}
 .final-card .num {text-align:right}
 .final-row-hit td {color:var(--text);background:color-mix(in srgb,var(--violet) 12%,transparent);font-weight:600}
