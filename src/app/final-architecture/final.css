@@ -1,0 +1,21 @@
+.final-results {margin-top:24px;display:grid;gap:16px}
+.final-results-head {display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.final-results-head h2 {font-size:1.35rem;font-weight:650;margin:4px 0 0}
+.final-metrics {display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.final-metrics{grid-template-columns:1fr 1fr}}
+.final-metric {padding:16px 18px;display:grid;gap:4px}
+.final-metric strong {font-size:1.6rem;font-weight:660;letter-spacing:-.03em;color:var(--text)}
+.final-metric span {color:var(--muted);font-size:.84rem}
+.final-two {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.final-card {padding:20px 22px}
+.final-card h3 {font-size:1.15rem;font-weight:640;margin:0 0 8px}
+.final-card > p {color:var(--muted);line-height:1.6;margin:0 0 14px}
+.final-card .num {text-align:right}
+.final-row-hit td {color:var(--text);background:color-mix(in srgb,var(--violet) 12%,transparent);font-weight:600}
+.final-diff {display:grid;gap:10px;margin:6px 0 14px}
+.final-diff li {display:flex;gap:10px;align-items:flex-start;color:var(--muted);line-height:1.5}
+.final-diff svg {flex:none;margin-top:3px}
+.final-diff .in {color:var(--emerald)} .final-diff .out {color:var(--red)}
+.final-note {color:var(--muted);font-size:.88rem;line-height:1.6}
+.final-note code {font-family:var(--mono);font-size:.85em}
+.final-note a {color:var(--violet);text-decoration:underline}
